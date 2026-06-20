@@ -26,7 +26,6 @@ return {
     -- Fuzzy finder (file search, grep, etc.)
     {
         "nvim-telescope/telescope.nvim",
-        tag = "master",
         dependencies = {
             "nvim-lua/plenary.nvim",
             { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
