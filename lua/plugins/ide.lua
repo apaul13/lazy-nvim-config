@@ -26,7 +26,7 @@ return {
     -- Fuzzy finder (file search, grep, etc.)
     {
         "nvim-telescope/telescope.nvim",
-        tag = "0.1.8",
+        tag = "master",
         dependencies = {
             "nvim-lua/plenary.nvim",
             { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
@@ -41,7 +41,14 @@ return {
         },
         config = function()
             require("telescope").setup({
-                extensions = { fzf = {} },
+              defaults = {
+                -- Use vim regex highlighting in previewer instead of treesitter
+                previewer = true,
+                preview = {
+                  treesitter = false,
+                },
+              },
+              extensions = { fzf = {} },
             })
             require("telescope").load_extension("fzf")
         end,
