@@ -230,16 +230,29 @@ return {
         opts = {},
     },
 
-    -- Comment toggling
-    {
-        "numToStr/Comment.nvim",
-        keys = {
-            { "gcc", mode = "n", desc = "Toggle line comment" },
-            { "gc",  mode = "v", desc = "Toggle comment" },
-        },
-        opts = {},
-    },
+    -- Better commenting for JSX/TSX
 
+    --     require("ts_context_commentstring").setup({
+    --       enable_autocmd = false,
+    --     })
+    --   end,
+    -- },
+
+    {
+      "numToStr/Comment.nvim",
+      lazy = false,
+      dependencies = {
+        "JoosepAlviste/nvim-ts-context-commentstring",
+      },
+      config = function()
+        require("ts_context_commentstring").setup({
+          enable_autocmd = false,
+        })
+        require("Comment").setup({
+          pre_hook = require("ts_context_commentstring.integrations.comment_nvim").create_pre_hook(),
+        })
+      end,
+    },
     -- Which-key (keybinding hints)
     {
         "folke/which-key.nvim",
@@ -249,11 +262,23 @@ return {
 
     -- Colorscheme
     {
-        "catppuccin/nvim",
-        name = "catppuccin",
-        priority = 1000,
-        config = function()
-            vim.cmd.colorscheme("catppuccin-mocha")
-        end,
+      'sainnhe/sonokai',
+      lazy = false,
+      priority = 1000,
+      config = function()
+        -- Optionally configure and load the colorscheme
+        -- directly inside the plugin declaration.
+        vim.g.sonokai_style = "shusia"
+        vim.g.sonokai_enable_italic = true
+        vim.cmd.colorscheme('sonokai')
+      end
     },
+    -- {
+    --     "catppuccin/nvim",
+    --     name = "catppuccin",
+    --     priority = 1000,
+    --     config = function()
+    --         vim.cmd.colorscheme("catppuccin-mocha")
+    --     end,
+    -- },
 }

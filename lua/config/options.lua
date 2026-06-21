@@ -29,3 +29,20 @@ opt.mouse          = "a"           -- mouse support
 opt.clipboard      = "unnamedplus" -- use system clipboard
 opt.undofile       = true          -- persistent undo across sessions
 opt.updatetime     = 250           -- faster CursorHold / gitsigns updates
+
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "typescriptreact", "javascriptreact", "html" },
+  callback = function()
+    vim.treesitter.start(0, "tsx")
+    vim.keymap.set("i", ">", function()
+      local line = vim.api.nvim_get_current_line()
+      local col = vim.api.nvim_win_get_cursor(0)[2]
+      local before = line:sub(1, col)
+      local tag = before:match("<(%w+)[^>]*$")
+      if tag then
+        return "></" .. tag .. "><Left>" .. string.rep("<Left>", #tag + 2)
+      end
+      return ">"
+    end, { buffer = true, expr = true })
+  end,
+})
